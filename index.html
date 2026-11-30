@@ -184,7 +184,7 @@ h3 { color: #689f58; font-size: 15px; margin: 15px 0 10px; }
 </div>
 
 <script>
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyWxeqR9zP9TzxgeplON-gUKbivyJuvijAmzQuGi84zWfplfY_dp3eR6IY0sNezCQzR/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby3UMDpHoik2rKUW5cSXhaTTOWZv5cNY8gQ11PRNAD2_yDUsqVpxxFQsm-UV7MCdBV6/exec";
 const tabs = [
   { id: 'questionnaire', name: '📋 Анкета', type: 'questionnaire' },
   { id: 'start', name: '🎯 Старт', type: 'stage' },
@@ -200,6 +200,7 @@ const tabs = [
 const stageNames = { 'start': 'Исходное состояние', 'w1': '1 неделя', 'd21': '21 день', 'm1': '1 месяц', 'm2': '2 месяца', 'm3': '3 месяца', 'm4': '4 месяца', 'm5': '5 месяцев', 'm6': '6 месяцев' };
 const stageTimeText = { 'start': 'начало пути', 'w1': '1 неделю', 'd21': '3 недели', 'm1': '1 месяц', 'm2': '2 месяца', 'm3': '3 месяца', 'm4': '4 месяца', 'm5': '5 месяцев', 'm6': '6 месяцев' };
 let currentTab = 0;
+   let previousTab = 0;
 let allData = {};
 
 const questionnaireSections = [
@@ -304,6 +305,35 @@ function getAllData() { try { const saved = localStorage.getItem('full_diary_dat
 function getFromData(key) { return allData[key] || ''; }
 function init() { getAllData(); renderTabs(); renderTabContents(); loadAllDataToDOM(); showTab(0); updateDates(); updateDaysCounter(); }
 function renderTabs() { const container = document.getElementById('tabsContainer'); container.innerHTML = ''; tabs.forEach((tab, idx) => { const btn = document.createElement('div'); btn.className = 'tab'; btn.textContent = tab.name; btn.onclick = () => onTabClick(idx); btn.id = 'tab_' + tab.id; container.appendChild(btn); }); }
+function onFieldChange() {
+  document.querySelectorAll('input, textarea, select').forEach(el => {
+    const key = el.id || el.name;
+    if (!key) return;
+
+    if (el.type === 'radio') {
+      if (el.checked) allData[key] = el.value;
+    } else if (el.type === 'checkbox') {
+      if (!allData[key]) allData[key] = [];
+      if (el.checked) {
+        if (!allData[key].includes(el.value)) allData[key].push(el.value);
+      } else {
+        allData[key] = allData[key].filter(v => v !== el.value);
+      }
+    } else {
+      allData[key] = el.value;
+    }
+  });
+
+  const startDateField = document.getElementById('start_date');
+  if (startDateField && startDateField.value) {
+    allData['start_date'] = startDateField.value;
+  }
+
+  localStorage.setItem('full_diary_data', JSON.stringify(allData));
+  showSaveStatus();
+  updateTabBadges();
+  updateAllSummaries();
+}
 function onTabClick(idx) { onFieldChange(); showTab(idx); }
 function renderTabContents() { const container = document.getElementById('tabContents'); container.innerHTML = ''; tabs.forEach((tab) => { const content = document.createElement('div'); content.className = 'tab-content'; content.id = 'content_' + tab.id; if (tab.type === 'questionnaire') content.innerHTML = renderQuestionnaireContent(); else if (tab.type === 'stage') content.innerHTML = renderStageContent(tab.id); container.appendChild(content); }); }
 
