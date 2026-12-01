@@ -642,8 +642,9 @@ function buildQuestionnaireReport() {
     report += '📍 ' + section.title + '\n';
     section.questions.forEach(q => {
       let value = '';
-      if (q.type === 'checkbox') { const vals = allData[q.id]; value = (Array.isArray(vals) && vals.length > 0) ? vals.join(', ') : '—'; } 
-      else { value = allData[q.id] || '—'; }
+const key = q.id || q.name;
+if (q.type === 'checkbox') { const vals = allData[key]; value = (Array.isArray(vals) && vals.length > 0) ? vals.join(', ') : '-'; }
+else { value = allData[key] || '-'; }
       report += q.text + ': ' + value + '\n';
     });
     report += '\n';
