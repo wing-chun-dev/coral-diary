@@ -303,7 +303,8 @@ const healthQuotes = [
 
 function getAllData() { try { const saved = localStorage.getItem('full_diary_data'); if (saved) { allData = JSON.parse(saved); } else { allData = {}; } } catch(e) { console.error('Ошибка чтения:', e); allData = {}; } return allData; }
 function getFromData(key) { return allData[key] || ''; }
-function init() { getAllData(); renderTabs(); renderTabContents(); loadAllDataToDOM(); showTab(0); updateDates(); updateDaysCounter(); }
+function init() { getAllData(); renderTabs(); renderTabContents(); loadAllDataToDOM(); document.addEventListener('change', onFieldChange);
+document.addEventListener('input', onFieldChange);showTab(0); updateDates(); updateDaysCounter(); }
 function renderTabs() { const container = document.getElementById('tabsContainer'); container.innerHTML = ''; tabs.forEach((tab, idx) => { const btn = document.createElement('div'); btn.className = 'tab'; btn.textContent = tab.name; btn.onclick = () => onTabClick(idx); btn.id = 'tab_' + tab.id; container.appendChild(btn); }); }
 function onFieldChange() {
   document.querySelectorAll('input, textarea, select').forEach(el => {
