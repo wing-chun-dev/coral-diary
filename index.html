@@ -212,6 +212,7 @@ const questionnaireSections = [
     { id: 'q_weight_height', text: 'Ваш ВЕС (кг) и РОСТ (см)', type: 'text', placeholder: 'Например: 70 кг, 165 см' },
     { id: 'q_country_city', text: 'Страна проживания и город', type: 'text', placeholder: 'Например: Россия, Санкт-Петербург' },
     { id: 'q_phone', text: 'Номер телефона (с кодом страны)', type: 'tel', placeholder: '+7...' }
+	   { id: 'q_messenger', text: '📱 Удобный мессенджер для связи', type: 'radio', options: ['WhatsApp', 'Telegram', 'Viber', 'SMS', 'Звонок'] },
   ]},
   { title: '🎯 Главная цель', questions: [
     { id: 'q_main_concern', text: 'Опишите подробно, что на данный момент беспокоит больше всего? Что бы вы хотели улучшить в своем самочувствии?', type: 'textarea', placeholder: 'Например: хроническая усталость, проблемы с ЖКТ...' }
@@ -641,9 +642,11 @@ function clearAll() { if (confirm('Точно очистить ВСЕ данны
 function buildQuestionnaireReport() {
   onFieldChange();
   let report = '🌿 АНКЕТА ЗДОРОВЬЯ\nКонцепция Здоровья — Coral Club\n━━━━━━━━━━━━━━━━━━━━━\n\n';
+  const allowedQ = ['q_name', 'q_weight_height', 'q_country_city', 'q_phone', 'q_messenger', 'q_main_concern', 'q_diseases', 'q_medications', 'q_supplements', 'q_tests', 'q_surgeries', 'q_allergies', 'q_cycle', 'q_budget'];
   questionnaireSections.forEach(section => {
     report += '📍 ' + section.title + '\n';
     section.questions.forEach(q => {
+	   if (!allowedQ.includes(q.id)) return;
       let value = '';
 const key = q.id || q.name;
 if (q.type === 'checkbox') { const vals = allData[key]; value = (Array.isArray(vals) && vals.length > 0) ? vals.join(', ') : '-'; }
@@ -657,12 +660,14 @@ else { value = allData[key] || '-'; }
 
 function buildStageReport() {
   onFieldChange();
+     const allowedM = ['weight', 'energy', 'stress', 'sleep', 'stool', 'bloating', 'heartburn', 'sugar', 'edema', 'skin', 'hair', 'joints', 'water'];
   let report = '🌿 ДНЕВНИК САМОЧУВСТВИЯ\nКонцепция Здоровья — Coral Club\n━━━━━━━━━━━━━━━━━━━━━\n\n';
   report += '👤 Имя: ' + (allData['q_name'] || '—') + '\n📱 Телефон: ' + (allData['q_phone'] || '—') + '\n🌍 Город: ' + (allData['q_country_city'] || '—') + '\n📅 Дата старта: ' + (allData['start_date'] || '—') + '\n━━━━━━━━━━━━━━━━━━━━━\n\n';
   tabs.filter(t => t.type === 'stage').forEach(tab => {
     const stageId = tab.id; const stageName = stageNames[stageId]; const hasData = allData['energy_' + stageId] || allData['weight_' + stageId]; if (!hasData) return;
     report += '📍 ' + stageName.toUpperCase() + '\n';
     stageMetrics.forEach(q => {
+	   if (!allowedM.includes(q.id)) return;
       if (stageId === 'start' && (q.id === 'taking' || q.id === 'skips')) { return; }
       const fieldId = q.id + '_' + stageId;
       let value = allData[fieldId] || '—';
