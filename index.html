@@ -312,7 +312,7 @@ document.addEventListener('input', onFieldChange);showTab(0); updateDates(); upd
 function renderTabs() { const container = document.getElementById('tabsContainer'); container.innerHTML = ''; tabs.forEach((tab, idx) => { const btn = document.createElement('div'); btn.className = 'tab'; btn.textContent = tab.name; btn.onclick = () => onTabClick(idx); btn.id = 'tab_' + tab.id; container.appendChild(btn); }); }
 function onFieldChange() {
   document.querySelectorAll('input, textarea, select').forEach(el => {
-    const key = (el.id || el.name).trim();
+   const key = (el.name || el.id).trim();
     if (!key) return;
 
     if (el.type === 'radio') {
