@@ -312,7 +312,7 @@ document.addEventListener('input', onFieldChange);showTab(0); updateDates(); upd
 function renderTabs() { const container = document.getElementById('tabsContainer'); container.innerHTML = ''; tabs.forEach((tab, idx) => { const btn = document.createElement('div'); btn.className = 'tab'; btn.textContent = tab.name; btn.onclick = () => onTabClick(idx); btn.id = 'tab_' + tab.id; container.appendChild(btn); }); }
 function onFieldChange() {
   document.querySelectorAll('input, textarea, select').forEach(el => {
-    const key = el.id || el.name;
+    const key = (el.id || el.name).trim();
     if (!key) return;
 
     if (el.type === 'radio') {
@@ -642,7 +642,7 @@ function clearAll() { if (confirm('Точно очистить ВСЕ данны
 function buildQuestionnaireReport() {
   onFieldChange();
   let report = '🌿 АНКЕТА ЗДОРОВЬЯ\nКонцепция Здоровья — Coral Club\n━━━━━━━━━━━━━━━━━━━━━\n\n';
-  const allowedQ = ['q_name', 'q_weight_height', 'q_country_city', 'q_phone', 'q_messenger', 'q_main_concern', 'q_diseases', 'q_medications', 'q_supplements', 'q_tests', 'q_surgeries', 'q_allergies', 'q_cycle', 'q_budget'];
+ const allowedQ = ['q_name', 'q_weight_height', 'q_country_city', 'q_phone', 'q_messenger', 'q_main_concern', 'q_diseases_other', 'q_medications', 'q_supplements', 'q_analyses', 'q_operations', 'q_allergies', 'q_cycle', 'q_budget', 'q_other'];
   questionnaireSections.forEach(section => {
     report += '📍 ' + section.title + '\n';
     section.questions.forEach(q => {
