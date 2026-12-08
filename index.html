@@ -648,7 +648,7 @@ function buildQuestionnaireReport() {
     section.questions.forEach(q => {
       if (!allowedQ.includes(q.id)) return;
       let value = '';
-      const key = (q.id || q.name).trim();
+         const key = (q.name || q.id).trim();
       if (q.type === 'checkbox') { const vals = allData[key]; value = (Array.isArray(vals) && vals.length > 0) ? vals.join(', ') : '-'; }
       else { value = allData[key] || '-'; }
       if (value !== '-') { sectionContent += q.text + ': ' + value + '\n'; }
