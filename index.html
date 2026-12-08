@@ -419,14 +419,17 @@ function renderStageQuestion(q, stageId) {
 }
 
 function showOverview() {
-  // Сначала убедимся, что все табы отрисованы
+  // ✅ ПРИНУДИТЕЛЬНАЯ СИНХРОНИЗАЦИЯ: загружаем свежие данные из localStorage
+  getAllData(); 
+  
+  // Убеждаемся, что все табы отрисованы
   renderTabContents();
   
   const overviewContent = renderOverviewContent();
   const container = document.getElementById('tabContents');
   if (!container) return;
   
-  // Добавляем обзор как отдельный таб-контент, не удаляя остальные
+  // Добавляем обзор как отдельный таб-контент
   let overviewDiv = document.getElementById('content_overview');
   if (!overviewDiv) {
     overviewDiv = document.createElement('div');
@@ -451,7 +454,6 @@ function showOverview() {
   showPersonalGreeting();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-
 function renderOverviewContent() {
   let html = '<h2>📊 Обзор всех этапов</h2><p style="font-size: 13px; color: #7a9a6a; margin-bottom: 15px;">Сводка по всем заполненным этапам.</p>';
   html += '<div id="personalGreeting" style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9); padding: 20px; border-radius: 15px; margin-bottom: 20px; text-align: center; border: 2px solid #4caf50;"></div>';
@@ -631,15 +633,30 @@ function updateFinalDynamics() {
 }
 
 function updateOverview() {
-  document.getElementById('ov_name').textContent = allData['q_name'] || '—'; 
-  document.getElementById('ov_city').textContent = allData['q_country_city'] || '—'; 
-  document.getElementById('ov_weight_height').textContent = allData['q_weight_height'] || '—';
-  document.getElementById('ov_main_concern').textContent = allData['q_main_concern'] || '—';
-  document.getElementById('ov_start_date').textContent = allData['start_date'] ? formatDate(new Date(allData['start_date'])) : '—';
+  // ✅ Проверка на существование элементов перед обновлением
+  const ovName = document.getElementById('ov_name');
+  const ovCity = document.getElementById('ov_city');
+  const ovWeightHeight = document.getElementById('ov_weight_height');
+  const ovMainConcern = document.getElementById('ov_main_concern');
+  const ovStartDate = document.getElementById('ov_start_date');
+  
+  if (ovName) ovName.textContent = allData['q_name'] || '—'; 
+  if (ovCity) ovCity.textContent = allData['q_country_city'] || '—'; 
+  if (ovWeightHeight) ovWeightHeight.textContent = allData['q_weight_height'] || '—';
+  if (ovMainConcern) ovMainConcern.textContent = allData['q_main_concern'] || '—';
+  if (ovStartDate) ovStartDate.textContent = allData['start_date'] ? formatDate(new Date(allData['start_date'])) : '—';
+  
   tabs.filter(t => t.type === 'stage').forEach(tab => {
-    const stageId = tab.id; document.getElementById('ov_energy_' + stageId).textContent = allData['energy_' + stageId] || '—'; document.getElementById('ov_stress_' + stageId).textContent = allData['stress_' + stageId] || '—';
-    const weight = allData['weight_' + stageId] || ''; document.getElementById('ov_weight_' + stageId).textContent = weight || '—';
+    const stageId = tab.id; 
+    const elEnergy = document.getElementById('ov_energy_' + stageId);
+    const elStress = document.getElementById('ov_stress_' + stageId);
+    const elWeight = document.getElementById('ov_weight_' + stageId);
+    
+    if (elEnergy) elEnergy.textContent = allData['energy_' + stageId] || '—'; 
+    if (elStress) elStress.textContent = allData['stress_' + stageId] || '—';
+    if (elWeight) elWeight.textContent = allData['weight_' + stageId] || '—';
   });
+  
   updateFinalDynamics();
 }
 
