@@ -94,51 +94,12 @@ h3 { color: #689f58; font-size: 15px; margin: 15px 0 10px; }
 .dynamic-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed #a5d6a7; font-size: 14px; flex-wrap: wrap; gap: 5px; }
 .dynamic-row:last-child { border-bottom: none; }
 .dynamic-val { font-weight: bold; color: #2e7d32; text-align: right; }
-
-/* НОВЫЙ СТИЛЬ ДЛЯ БОЛЬШОЙ КНОПКИ ОБЗОРА */
-.overview-button-container {
-  text-align: center;
-  margin: 25px 0;
-  padding: 0;
-}
-.btn-overview-big {
-  background: linear-gradient(135deg, #FF6B6B, #FF8E53);
-  color: white;
-  font-weight: bold;
-  font-size: 18px;
-  padding: 20px 40px;
-  border: none;
-  border-radius: 30px;
-  cursor: pointer;
-  width: 100%;
-  max-width: 400px;
-  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
-  transition: all 0.3s ease;
-  animation: pulse 2s infinite;
-  display: inline-block;
-  text-decoration: none;
-}
-.btn-overview-big:hover {
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6);
-}
-.btn-overview-big .emoji {
-  font-size: 24px;
-  margin-right: 10px;
-}
-.btn-overview-big .text {
-  display: block;
-  font-size: 14px;
-  font-weight: normal;
-  margin-top: 5px;
-  opacity: 0.9;
-}
-@keyframes pulse {
-  0% { box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4); }
-  50% { box-shadow: 0 6px 30px rgba(255, 107, 107, 0.7); }
-  100% { box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4); }
-}
-
+.overview-button-container { text-align: center; margin: 25px 0; padding: 0; }
+.btn-overview-big { background: linear-gradient(135deg, #FF6B6B, #FF8E53); color: white; font-weight: bold; font-size: 18px; padding: 20px 40px; border: none; border-radius: 30px; cursor: pointer; width: 100%; max-width: 400px; box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4); transition: all 0.3s ease; animation: pulse 2s infinite; display: inline-block; text-decoration: none; }
+.btn-overview-big:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6); }
+.btn-overview-big .emoji { font-size: 24px; margin-right: 10px; }
+.btn-overview-big .text { display: block; font-size: 14px; font-weight: normal; margin-top: 5px; opacity: 0.9; }
+@keyframes pulse { 0% { box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4); } 50% { box-shadow: 0 6px 30px rgba(255, 107, 107, 0.7); } 100% { box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4); } }
 @media print { body { background: white; margin: 0; padding: 0; } .tabs-container, .nav-buttons, .action-buttons, .completion-modal-overlay, .info-bar, .backup-note, .motivation-popup, .send-button-container, .btn-complete-program, .overview-button-container { display: none !important; } .tab-content { display: block !important; page-break-after: always; } }
 </style>
 </head>
@@ -147,16 +108,12 @@ h3 { color: #689f58; font-size: 15px; margin: 15px 0 10px; }
 <div class="info-bar">💚 <b>Заполняй поэтапно!</b> Начни с "Анкеты", затем переходи к этапам. Данные сохраняются автоматически.<span id="saveStatus" class="save-status"></span></div>
 <div class="backup-note">⚠️ <b>Важно:</b> Регулярно нажимай <b>"Экспорт данных"</b> и сохраняй файл-резервную копию.</div>
 <div id="daysCounter" class="days-counter" style="display:none;"></div>
-
-<!-- БОЛЬШАЯ КНОПКА ОБЗОРА - ВСЕГДА ВИДНА -->
 <div class="overview-button-container">
   <button class="btn-overview-big" onclick="showOverview()">
-    <span class="emoji">📊</span>
-    Посмотреть мой прогресс
+    <span class="emoji">📊</span> Посмотреть мой прогресс
     <span class="text">Нажми, чтобы увидеть всю динамику изменений!</span>
   </button>
 </div>
-
 <div class="tabs-container" id="tabsContainer"></div>
 <div id="tabContents"></div>
 <div class="nav-buttons">
@@ -169,7 +126,6 @@ h3 { color: #689f58; font-size: 15px; margin: 15px 0 10px; }
   <label class="action-btn btn-import" style="cursor: pointer;">📂 Импорт<input type="file" accept=".json" onchange="importData(event)" style="display: none;"></label>
   <button class="action-btn btn-clear" onclick="clearAll()">🗑 Очистить</button>
 </div>
-
 <div id="completionModal" class="completion-modal-overlay" onclick="closeCompletionModal(event)">
   <div class="completion-modal-box" onclick="event.stopPropagation()">
     <h3 style="color: #4CAF50; margin-top: 0; font-size: 22px;">🏆 Поздравляю тебя от всей души!</h3>
@@ -203,16 +159,17 @@ const tabs = [
 const stageNames = { 'start': 'Исходное состояние', 'w1': '1 неделя', 'd21': '21 день', 'm1': '1 месяц', 'm2': '2 месяца', 'm3': '3 месяца', 'm4': '4 месяца', 'm5': '5 месяцев', 'm6': '6 месяцев' };
 const stageTimeText = { 'start': 'начало пути', 'w1': '1 неделю', 'd21': '3 недели', 'm1': '1 месяц', 'm2': '2 месяца', 'm3': '3 месяца', 'm4': '4 месяца', 'm5': '5 месяцев', 'm6': '6 месяцев' };
 let currentTab = 0;
-   let previousTab = 0;
+let previousTab = 0;
 let allData = {};
 
+// ✅ ИСПРАВЛЕНО: убран дубликат q_readiness
 const questionnaireSections = [
   { title: '👤 Базовая информация', questions: [
     { id: 'q_name', text: 'Ваше имя и сколько вам полных лет', type: 'text', placeholder: 'Например: Анна, 38 лет' },
     { id: 'q_weight_height', text: 'Ваш ВЕС (кг) и РОСТ (см)', type: 'text', placeholder: 'Например: 70 кг, 165 см' },
     { id: 'q_country_city', text: 'Страна проживания и город', type: 'text', placeholder: 'Например: Россия, Санкт-Петербург' },
     { id: 'q_phone', text: 'Номер телефона (с кодом страны)', type: 'tel', placeholder: '+7...' },
-	   { id: 'q_messenger', text: '📱 Удобный мессенджер для связи', type: 'radio', options: ['WhatsApp', 'Telegram', 'Viber', 'SMS', 'Звонок'] },
+    { id: 'q_messenger', text: '📱 Удобный мессенджер для связи', type: 'radio', options: ['WhatsApp', 'Telegram', 'Viber', 'SMS', 'Звонок'] }
   ]},
   { title: '🎯 Главная цель', questions: [
     { id: 'q_main_concern', text: 'Опишите подробно, что на данный момент беспокоит больше всего? Что бы вы хотели улучшить в своем самочувствии?', type: 'textarea', placeholder: 'Например: хроническая усталость, проблемы с ЖКТ...' }
@@ -272,8 +229,7 @@ const questionnaireSections = [
     { id: 'q_readiness', text: 'Готовы ли вы внедрять рекомендации постепенно, в течение 1-3 месяцев?', type: 'radio', options: ['Да, настроен(а) на результат и готов(а) работать', 'Готов(а), но есть ограничения по бюджету', 'Пока не знаю. Нужно консультироваться с врачом'] },
     { id: 'q_budget', text: 'Какой бюджет вы готовы рассматривать на ежемесячную поддержку организма нутрицевтиками?', type: 'radio', options: ['До 3 000 р', '3 000-7 000 р', '7 000-15 000 р', 'Готов(а) инвестировать в здоровье, главное результат', 'Затрудняюсь ответить'] },
     { id: 'q_source', text: 'Откуда вы узнали обо мне?', type: 'radio', options: ['Тик ток', 'Instagram', 'VK/ВКонтакте', 'Telegram', 'Рекомендация друзей', 'ДЧХ', 'Феномен', 'БББН', 'Живое знакомство', 'Другое'] },
-          { id: 'q_readiness', text: 'Готовы ли вы внедрять рекомендации постепенно, в течение 1-3 месяцев?', type: 'radio', options: ['Да, настроен(а) на результат и готов(а) работать', 'Готов(а), но есть ограничения по бюджету', 'Пока не знаю. Нужно консультироваться с врачом'] },
-      { id: 'q_other', text: 'Есть ли еще что-то, что вас беспокоит, но не попало в вопросы?', type: 'textarea', placeholder: 'Напишите, если есть...' }
+    { id: 'q_other', text: 'Есть ли еще что-то, что вас беспокоит, но не попало в вопросы?', type: 'textarea', placeholder: 'Напишите, если есть...' }
   ]}
 ];
 
@@ -308,12 +264,38 @@ const healthQuotes = [
 
 function getAllData() { try { const saved = localStorage.getItem('full_diary_data'); if (saved) { allData = JSON.parse(saved); } else { allData = {}; } } catch(e) { console.error('Ошибка чтения:', e); allData = {}; } return allData; }
 function getFromData(key) { return allData[key] || ''; }
-function init() { getAllData(); renderTabs(); renderTabContents(); loadAllDataToDOM(); document.addEventListener('change', onFieldChange);
-document.addEventListener('input', onFieldChange);showTab(0); updateDates(); updateDaysCounter(); }
-function renderTabs() { const container = document.getElementById('tabsContainer'); container.innerHTML = ''; tabs.forEach((tab, idx) => { const btn = document.createElement('div'); btn.className = 'tab'; btn.textContent = tab.name; btn.onclick = () => onTabClick(idx); btn.id = 'tab_' + tab.id; container.appendChild(btn); }); }
+
+// ✅ ИСПРАВЛЕНО: убрана дублирующаяся функция onFieldChange, оставлена только одна рабочая версия
+function init() { 
+  getAllData(); 
+  renderTabs(); 
+  renderTabContents(); 
+  loadAllDataToDOM(); 
+  document.addEventListener('change', onFieldChange);
+  document.addEventListener('input', onFieldChange);
+  showTab(0); 
+  updateDates(); 
+  updateDaysCounter(); 
+}
+
+function renderTabs() { 
+  const container = document.getElementById('tabsContainer'); 
+  container.innerHTML = ''; 
+  tabs.forEach((tab, idx) => { 
+    const btn = document.createElement('div'); 
+    btn.className = 'tab'; 
+    btn.textContent = tab.name; 
+    btn.onclick = () => onTabClick(idx); 
+    btn.id = 'tab_' + tab.id; 
+    container.appendChild(btn); 
+  }); 
+}
+
+// ✅ ЕДИНСТВЕННАЯ ФУНКЦИЯ onFieldChange — исправленная версия
 function onFieldChange() {
   document.querySelectorAll('input, textarea, select').forEach(el => {
-   const key = (el.name || el.id).trim();
+    // ✅ ИСПРАВЛЕНО: приоритет name перед id для radio-кнопок + trim()
+    const key = (el.name || el.id).trim();
     if (!key) return;
 
     if (el.type === 'radio') {
@@ -340,8 +322,21 @@ function onFieldChange() {
   updateTabBadges();
   updateAllSummaries();
 }
+
 function onTabClick(idx) { onFieldChange(); showTab(idx); }
-function renderTabContents() { const container = document.getElementById('tabContents'); container.innerHTML = ''; tabs.forEach((tab) => { const content = document.createElement('div'); content.className = 'tab-content'; content.id = 'content_' + tab.id; if (tab.type === 'questionnaire') content.innerHTML = renderQuestionnaireContent(); else if (tab.type === 'stage') content.innerHTML = renderStageContent(tab.id); container.appendChild(content); }); }
+
+function renderTabContents() { 
+  const container = document.getElementById('tabContents'); 
+  container.innerHTML = ''; 
+  tabs.forEach((tab) => { 
+    const content = document.createElement('div'); 
+    content.className = 'tab-content'; 
+    content.id = 'content_' + tab.id; 
+    if (tab.type === 'questionnaire') content.innerHTML = renderQuestionnaireContent(); 
+    else if (tab.type === 'stage') content.innerHTML = renderStageContent(tab.id); 
+    container.appendChild(content); 
+  }); 
+}
 
 function renderQuestionnaireContent() {
   let html = '<h2>📋 Анкета здоровья</h2><p style="font-size: 13px; color: #7a9a6a; margin-bottom: 15px;">Заполни анкету полностью — это поможет Наталии составить персональные рекомендации. Данные сохраняются автоматически.</p>';
@@ -423,7 +418,6 @@ function renderStageQuestion(q, stageId) {
   return html;
 }
 
-// Функция для показа обзора
 function showOverview() {
   const overviewContent = renderOverviewContent();
   const container = document.getElementById('tabContents');
@@ -467,6 +461,7 @@ function showMotivationPopup() {
   overlay.onclick = function() { popup.remove(); overlay.remove(); };
   document.body.appendChild(overlay); document.body.appendChild(popup);
 }
+
 function updateDaysCounter() {
   const counter = document.getElementById('daysCounter'); const startDateStr = allData['start_date'];
   if (!startDateStr) { counter.style.display = 'none'; return; }
@@ -476,6 +471,7 @@ function updateDaysCounter() {
   else if (diffDays === 1) counter.innerHTML = '🌱 <b>1 день</b> на пути к здоровью! Отличное начало!';
   else counter.innerHTML = '🚀 <b>' + diffDays + ' дней</b> на пути к здоровью! Ты молодец!';
 }
+
 function showTab(idx) {
   currentTab = idx;
   document.querySelectorAll('.tab').forEach((tab, i) => tab.classList.toggle('active', i === idx));
@@ -483,6 +479,7 @@ function showTab(idx) {
   document.getElementById('btnPrev').disabled = idx === 0; document.getElementById('btnNext').disabled = idx === tabs.length - 1;
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
 function showPersonalGreeting() {
   const name = getFromData('q_name').trim(); const greeting = document.getElementById('personalGreeting'); if (!greeting) return;
   let lastCompletedStage = null; const stageOrder = ['m6', 'm5', 'm4', 'm3', 'm2', 'm1', 'd21', 'w1', 'start'];
@@ -524,6 +521,7 @@ function navigateTab(direction) {
   onFieldChange(); if (direction > 0) { setTimeout(() => showMotivationPopup(), 300); }
   showTab(newIdx);
 }
+
 function updateDates() {
   const startDateStr = allData['start_date']; if (!startDateStr) return; const startDate = new Date(startDateStr); if (isNaN(startDate.getTime())) return;
   const stagesDates = { 'start': startDate, 'w1': addDays(startDate, 7), 'd21': addDays(startDate, 21), 'm1': addMonths(startDate, 1), 'm2': addMonths(startDate, 2), 'm3': addMonths(startDate, 3), 'm4': addMonths(startDate, 4), 'm5': addMonths(startDate, 5), 'm6': addMonths(startDate, 6) };
@@ -535,31 +533,13 @@ function updateDates() {
     }
   });
 }
+
 function addDays(date, days) { const result = new Date(date); result.setDate(result.getDate() + days); return result; }
 function addMonths(date, months) { const result = new Date(date); result.setMonth(result.getMonth() + months); if (result.getDate() !== date.getDate()) result.setDate(0); return result; }
 function formatDate(date) { return String(date.getDate()).padStart(2,'0') + '.' + String(date.getMonth()+1).padStart(2,'0') + '.' + date.getFullYear(); }
 
-function onFieldChange() {
-  document.querySelectorAll('input, textarea').forEach(el => {
-    if (el.id) { 
-      if (el.type === 'radio') { if (el.checked) allData[el.name] = el.value; } 
-      else if (el.type === 'checkbox') { 
-        const name = el.name;
-        if (!allData[name]) allData[name] = [];
-        if (el.checked) { if (!allData[name].includes(el.value)) allData[name].push(el.value); }
-        else { allData[name] = allData[name].filter(v => v !== el.value); }
-      } 
-      else { allData[el.id] = el.value; } 
-    }
-  });
-  const startDateField = document.getElementById('start_date');
-  if (startDateField && startDateField.value) {
-    allData['start_date'] = startDateField.value;
-  }
-  localStorage.setItem('full_diary_data', JSON.stringify(allData)); showSaveStatus(); updateTabBadges(); updateAllSummaries();
-}
-
 function showSaveStatus() { const status = document.getElementById('saveStatus'); status.textContent = '✓ Сохранено'; setTimeout(() => status.textContent = '', 2000); }
+
 function updateTabBadges() {
   tabs.forEach(tab => {
     const tabEl = document.getElementById('tab_' + tab.id); if (!tabEl) return; let isCompleted = false;
@@ -568,6 +548,7 @@ function updateTabBadges() {
     tabEl.classList.toggle('completed', !!isCompleted);
   });
 }
+
 function updateAllSummaries() {
   const stages = tabs.filter(t => t.type === 'stage');
   stages.forEach((tab, idx) => {
@@ -582,6 +563,7 @@ function updateAllSummaries() {
     summaryEl.innerHTML = changes.length > 0 ? changes.join('<br>') : 'Пока нет изменений или данные не заполнены';
   });
 }
+
 function updateFinalDynamics() {
   let lastFilledStageId = null;
   for (let i = tabs.length - 2; i >= 1; i--) { if (tabs[i].type === 'stage') { const st = tabs[i].id; if (allData['energy_' + st] || allData['weight_' + st]) { lastFilledStageId = st; break; } } }
@@ -602,6 +584,7 @@ function updateFinalDynamics() {
   });
   container.innerHTML = html;
 }
+
 function updateOverview() {
   document.getElementById('ov_name').textContent = allData['q_name'] || '—'; 
   document.getElementById('ov_city').textContent = allData['q_country_city'] || '—'; 
@@ -614,6 +597,7 @@ function updateOverview() {
   });
   updateFinalDynamics();
 }
+
 function loadAllDataToDOM() {
   document.querySelectorAll('input, textarea').forEach(el => {
     if (el.id) { 
@@ -625,12 +609,14 @@ function loadAllDataToDOM() {
     }
   });
 }
+
 function exportData() {
   onFieldChange(); const dataStr = JSON.stringify(allData); if (!dataStr || dataStr === '{}') { alert('Нет данных для экспорта!'); return; }
   const blob = new Blob([dataStr], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a');
   const name = allData['q_name'] || 'резервная_копия'; a.href = url; a.download = 'Дневник_' + name + '_' + new Date().toLocaleDateString('ru-RU') + '.json'; a.click(); URL.revokeObjectURL(url);
   alert('✅ Резервная копия сохранена!');
 }
+
 function importData(event) {
   const file = event.target.files[0]; if (!file) return; if (!file.name.endsWith('.json')) { alert('❌ Ошибка: выберите файл формата .json'); return; }
   const reader = new FileReader(); reader.onload = function(e) {
@@ -638,8 +624,10 @@ function importData(event) {
     catch (err) { alert('❌ Ошибка: файл повреждён.\n\nДетали: ' + err.message); }
   }; reader.readAsText(file);
 }
+
 function clearAll() { if (confirm('Точно очистить ВСЕ данные? Это действие нельзя отменить!')) { allData = {}; localStorage.removeItem('full_diary_data'); location.reload(); } }
 
+// ✅ ИСПРАВЛЕННАЯ ФУНКЦИЯ ОТЧЁТА — убирает пустые разделы и корректно собирает radio-кнопки
 function buildQuestionnaireReport() {
   onFieldChange();
   let report = '🌿 АНКЕТА ЗДОРОВЬЯ\nКонцепция Здоровья — Coral Club\n──────────────────────\n\n';
@@ -649,25 +637,28 @@ function buildQuestionnaireReport() {
     section.questions.forEach(q => {
       if (!allowedQ.includes(q.id)) return;
       let value = '';
-         const key = (q.name || q.id).trim();
+      // ✅ Исправлено: берём name优先于 id для radio-кнопок
+      const key = (q.name || q.id).trim();
       if (q.type === 'checkbox') { const vals = allData[key]; value = (Array.isArray(vals) && vals.length > 0) ? vals.join(', ') : '-'; }
       else { value = allData[key] || '-'; }
       if (value !== '-') { sectionContent += q.text + ': ' + value + '\n'; }
     });
+    // ✅ Добавлено: заголовок раздела только если есть контент
     if (sectionContent) { report += '📍 ' + section.title + '\n' + sectionContent + '\n'; }
   });
   return report;
 }
+
 function buildStageReport() {
   onFieldChange();
-     const allowedM = ['weight', 'energy', 'stress', 'sleep', 'stool', 'bloating', 'heartburn', 'sugar', 'edema', 'skin', 'hair', 'joints', 'water'];
+  const allowedM = ['weight', 'energy', 'stress', 'sleep', 'stool', 'bloating', 'heartburn', 'sugar', 'edema', 'skin', 'hair', 'joints', 'water'];
   let report = '🌿 ДНЕВНИК САМОЧУВСТВИЯ\nКонцепция Здоровья — Coral Club\n━━━━━━━━━━━━━━━━━━━━━\n\n';
   report += '👤 Имя: ' + (allData['q_name'] || '—') + '\n📱 Телефон: ' + (allData['q_phone'] || '—') + '\n🌍 Город: ' + (allData['q_country_city'] || '—') + '\n📅 Дата старта: ' + (allData['start_date'] || '—') + '\n━━━━━━━━━━━━━━━━━━━━━\n\n';
   tabs.filter(t => t.type === 'stage').forEach(tab => {
     const stageId = tab.id; const stageName = stageNames[stageId]; const hasData = allData['energy_' + stageId] || allData['weight_' + stageId]; if (!hasData) return;
     report += '📍 ' + stageName.toUpperCase() + '\n';
     stageMetrics.forEach(q => {
-	   if (!allowedM.includes(q.id)) return;
+      if (!allowedM.includes(q.id)) return;
       if (stageId === 'start' && (q.id === 'taking' || q.id === 'skips')) { return; }
       const fieldId = q.id + '_' + stageId;
       let value = allData[fieldId] || '—';
@@ -709,6 +700,7 @@ function handleProgramCompletion() {
   fetch(GOOGLE_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(err => console.error("Ошибка отправки завершения:", err));
   document.getElementById('completionModal').classList.add('active');
 }
+
 function closeCompletionModal(e) { if (!e || e.target.id === 'completionModal') { document.getElementById('completionModal').classList.remove('active'); } }
 window.addEventListener('beforeunload', function(e) { onFieldChange(); if (Object.keys(allData).length > 0) { e.preventDefault(); e.returnValue = ''; } });
 window.onload = init;
