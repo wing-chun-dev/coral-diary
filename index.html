@@ -512,11 +512,11 @@ function updateDaysCounter() {
 function showTab(idx) {
   currentTab = idx;
   
-  // Убеждаемся, что контент табов существует
-  const container = document.getElementById('tabContents');
-  if (container && container.children.length === 0) {
-    renderTabContents();
-  }
+  // ✅ ВСЕГДА пересоздаем контент табов, чтобы гарантировать актуальность
+  renderTabContents();
+  
+  // ✅ Загружаем данные из allData обратно в DOM элементы
+  loadAllDataToDOM();
   
   // Скрываем обзор, если он открыт
   const overviewDiv = document.getElementById('content_overview');
@@ -536,7 +536,6 @@ function showTab(idx) {
   document.getElementById('btnNext').disabled = idx === tabs.length - 1;
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-
 function showPersonalGreeting() {
   const name = getFromData('q_name').trim(); const greeting = document.getElementById('personalGreeting'); if (!greeting) return;
   let lastCompletedStage = null; const stageOrder = ['m6', 'm5', 'm4', 'm3', 'm2', 'm1', 'd21', 'w1', 'start'];
