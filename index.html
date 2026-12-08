@@ -484,9 +484,17 @@ function updateDaysCounter() {
 
 function showTab(idx) {
   currentTab = idx;
+  
+  // Восстанавливаем видимость табов, если они были скрыты
+  const tabsContainer = document.getElementById('tabsContainer');
+  if (tabsContainer && tabsContainer.innerHTML === '') {
+    renderTabs(); // Перерисовываем табы, если они были удалены
+  }
+  
   document.querySelectorAll('.tab').forEach((tab, i) => tab.classList.toggle('active', i === idx));
   document.querySelectorAll('.tab-content').forEach((content, i) => content.classList.toggle('active', i === idx));
-  document.getElementById('btnPrev').disabled = idx === 0; document.getElementById('btnNext').disabled = idx === tabs.length - 1;
+  document.getElementById('btnPrev').disabled = idx === 0; 
+  document.getElementById('btnNext').disabled = idx === tabs.length - 1;
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
