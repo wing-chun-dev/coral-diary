@@ -420,7 +420,17 @@ function renderStageQuestion(q, stageId) {
 
 function showOverview() {
   // ✅ ПРИНУДИТЕЛЬНАЯ СИНХРОНИЗАЦИЯ: загружаем свежие данные из localStorage
-  getAllData(); 
+  try {
+    const saved = localStorage.getItem('full_diary_data');
+    if (saved) {
+      allData = JSON.parse(saved);
+    } else {
+      allData = {};
+    }
+  } catch(e) {
+    console.error('Ошибка загрузки данных:', e);
+    allData = {};
+  }
   
   // Убеждаемся, что все табы отрисованы
   renderTabContents();
