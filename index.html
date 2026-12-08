@@ -419,17 +419,32 @@ function renderStageQuestion(q, stageId) {
 }
 
 function showOverview() {
+  // Сначала убедимся, что все табы отрисованы
+  renderTabContents();
+  
   const overviewContent = renderOverviewContent();
   const container = document.getElementById('tabContents');
   if (!container) return;
   
-  // Сохраняем текущее состояние табов перед заменой
-  const tabsContainer = document.getElementById('tabsContainer');
-  const savedTabsHTML = tabsContainer ? tabsContainer.innerHTML : '';
+  // Добавляем обзор как отдельный таб-контент, не удаляя остальные
+  let overviewDiv = document.getElementById('content_overview');
+  if (!overviewDiv) {
+    overviewDiv = document.createElement('div');
+    overviewDiv.className = 'tab-content';
+    overviewDiv.id = 'content_overview';
+    container.appendChild(overviewDiv);
+  }
+  overviewDiv.innerHTML = overviewContent;
+  overviewDiv.classList.add('active');
   
-  container.innerHTML = '<div class="tab-content active" id="content_overview">' + overviewContent + '</div>';
+  // Скрываем все остальные табы
+  document.querySelectorAll('.tab-content').forEach(content => {
+    if (content.id !== 'content_overview') {
+      content.classList.remove('active');
+    }
+  });
   
-  // Скрываем табы визуально, но не удаляем их
+  // Убираем активный класс со всех кнопок табов
   document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
   
   updateOverview();
@@ -485,14 +500,26 @@ function updateDaysCounter() {
 function showTab(idx) {
   currentTab = idx;
   
-  // Восстанавливаем видимость табов, если они были скрыты
-  const tabsContainer = document.getElementById('tabsContainer');
-  if (tabsContainer && tabsContainer.innerHTML === '') {
-    renderTabs(); // Перерисовываем табы, если они были удалены
+  // Убеждаемся, что контент табов существует
+  const container = document.getElementById('tabContents');
+  if (container && container.children.length === 0) {
+    renderTabContents();
   }
   
+  // Скрываем обзор, если он открыт
+  const overviewDiv = document.getElementById('content_overview');
+  if (overviewDiv) {
+    overviewDiv.classList.remove('active');
+  }
+  
+  // Показываем нужный таб
   document.querySelectorAll('.tab').forEach((tab, i) => tab.classList.toggle('active', i === idx));
-  document.querySelectorAll('.tab-content').forEach((content, i) => content.classList.toggle('active', i === idx));
+  document.querySelectorAll('.tab-content').forEach((content, i) => {
+    // Пропускаем обзор при переключении табов
+    if (content.id === 'content_overview') return;
+    content.classList.toggle('active', i === idx);
+  });
+  
   document.getElementById('btnPrev').disabled = idx === 0; 
   document.getElementById('btnNext').disabled = idx === tabs.length - 1;
   window.scrollTo({ top: 0, behavior: 'smooth' });
