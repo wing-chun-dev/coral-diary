@@ -421,7 +421,12 @@ function renderStageQuestion(q, stageId) {
 function showOverview() {
   const overviewContent = renderOverviewContent();
   const container = document.getElementById('tabContents');
+  if (!container) return;
   container.innerHTML = '<div class="tab-content active" id="content_overview">' + overviewContent + '</div>';
+  
+  // Скрываем все табы визуально
+  document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+  
   updateOverview();
   showPersonalGreeting();
   window.scrollTo({ top: 0, behavior: 'smooth' });
